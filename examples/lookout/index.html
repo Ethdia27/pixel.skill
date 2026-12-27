@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-mood="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookout</title>
+<meta name="description" content="A trail conditions app for park wardens. Example app screen for the pixel-design skill.">
+<link rel="stylesheet" href="../../skills/pixel-design/assets/pixel.css">
+<style>
+  .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100svh; }
+  .side { background: var(--ground); padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .side .px-poster { padding: 4px 12px 24px; color: var(--accent); }
+  .side a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--mute); }
+  .side a:hover { color: var(--ink); }
+  .side a[aria-current] { color: var(--ink); font-weight: 700; background: var(--paper-2); }
+  .strip { height: 300px; background: #4fb0ae; }
+  .now { position: absolute; left: 32px; top: 28px; color: #04201c; }
+  body.px { background: var(--ground); }
+  .body { padding: 0 32px 40px; background: var(--ground); display: grid; gap: 32px 40px; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .px-table td:last-child, .px-table th:last-child { padding-right: 0; text-align: end; }
+  .set { display: flex; justify-content: space-between; align-items: center; }
+  .set + .set { margin-top: 4px; }
+  .risk { margin: 12px 0 28px; }
+  .risk p { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  #log form > * + * { margin-top: 20px; }
+  .acts { display: flex; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 1080px) { .body { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+    .side { position: fixed; inset: auto 0 0; z-index: 2; flex-direction: row; padding: 8px; box-shadow: 0 -2px var(--line); }
+    .side .px-poster { display: none; }
+    .side a { flex: 1; flex-direction: column; gap: 4px; justify-content: center; padding: 4px 0; min-height: 52px; }
+    .strip { height: 400px; }
+    .now { left: 16px; top: 16px; }
+    .body { padding: 0 16px 32px; }
+    .px-table .opt { display: none; }
+  }
+</style>
+</head>
+<body class="px">
+<div class="app">
+  <nav class="side" aria-label="Main">
+    <p class="px-poster px-poster--s">Lookout</p>
+    <a href="#" aria-current="page"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#home"/></svg>Today</a>
+    <a href="#"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#pin"/></svg>Trails</a>
+    <a href="#"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#bell"/></svg>Alerts</a>
+    <a href="#"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#settings"/></svg>Setup</a>
+  </nav>
+  <main>
+    <div class="strip px-scene">
+      <canvas aria-hidden="true"></canvas>
+      <div class="now"><h1 class="px-poster">14° Clear</h1><p style="margin-top:12px">West wind, 9 mph.<br>Sunset at 20:14.</p></div>
+    </div>
+    <div class="body">
+      <section aria-labelledby="tr">
+        <div class="head">
+          <h2 class="px-title" id="tr">Trails</h2>
+          <button class="px-btn" type="button" onclick="document.querySelector('#log').showModal()"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#plus"/></svg>Log a report</button>
+        </div>
+        <table class="px-table">
+          <thead><tr><th>Trail</th><th class="opt">Walked</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td><b>Ridge Loop</b><br><span class="px-mute">7.2 miles</span></td><td class="opt">Today, 08:30</td><td><span class="px-tag px-tag--good">Open</span></td></tr>
+            <tr><td><b>Heron Lake</b><br><span class="px-mute">3.1 miles</span></td><td class="opt">Today, 11:15</td><td><span class="px-tag px-tag--good">Open</span></td></tr>
+            <tr><td><b>Old Quarry</b><br><span class="px-mute">Tree down at mile two</span></td><td class="opt">Yesterday</td><td><span class="px-tag px-tag--bad">Closed</span></td></tr>
+            <tr><td><b>North Gate</b><br><span class="px-mute">Muddy past the bridge</span></td><td class="opt">Yesterday</td><td><span class="px-tag">Take care</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <aside class="px-panel" aria-label="Tower">
+        <h2 class="px-title px-title--s">Fire risk</h2>
+        <div class="risk">
+          <p><span>Moderate</span><span class="px-mute">40 of 100</span></p>
+          <div class="px-meter" role="meter" aria-label="Fire risk" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--value:40"></div>
+        </div>
+        <h2 class="px-title px-title--s">Tell me about</h2>
+        <label class="px-switch set">Smoke reports <input type="checkbox" role="switch" checked></label>
+        <label class="px-switch set">High wind <input type="checkbox" role="switch" checked></label>
+        <label class="px-switch set">Lost walkers <input type="checkbox" role="switch"></label>
+      </aside>
+    </div>
+  </main>
+</div>
+<dialog class="px-dialog" id="log" aria-labelledby="lt">
+  <form method="dialog">
+    <h2 class="px-title" id="lt">Log a report</h2>
+    <div><label class="px-label" for="where">Trail</label><span class="px-select"><select class="px-field" id="where"><option>Ridge Loop</option><option>Heron Lake</option><option>Old Quarry</option><option>North Gate</option></select></span></div>
+    <div><label class="px-label" for="what">What did you see?</label><textarea class="px-field" id="what" rows="3" placeholder="Tree across the path after the second stile"></textarea></div>
+    <label class="px-check"><input type="checkbox"> Close the trail until someone checks</label>
+    <div class="acts"><button class="px-btn">Save report</button><button class="px-btn px-btn--quiet">Cancel</button></div>
+  </form>
+</dialog>
+<script type="module">
+  import { mount, snap } from '../../skills/pixel-design/assets/pixel.js';
+  import scene from '../../skills/pixel-design/assets/scenes/dusk.js';
+  mount(document.querySelector('canvas'), scene, { unit: 4, seed: 4 });
+  snap();
+</script>
+</body>
+</html>

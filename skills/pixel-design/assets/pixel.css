@@ -1,0 +1,228 @@
+/*
+ * pixel.css: tokens, four moods and a small component kit.
+ *
+ *   --h  the fine cell (2px): text, borders, icons, spacing
+ *   --u  the art cell (4px): scenery, headline lettering, terrain edges
+ *
+ * Every size below is a whole number of cells. Both cells follow the reader's
+ * default font size, rounded to a whole pixel so nothing goes soft.
+ *
+ *   <html data-mood="coast | fair | dusk | orbit">
+ */
+
+@font-face { font-family: "PX Text"; src: url("fonts/px-text.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PX Text"; src: url("fonts/px-text-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "PX Poster"; src: url("fonts/px-poster.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "PX Poster Outline"; src: url("fonts/px-poster-outline.woff2") format("woff2"); font-display: swap; }
+
+/* ---------- moods ---------- */
+
+:root, [data-mood="coast"] {
+  color-scheme: light;
+  --paper: #fdf4e3; --paper-2: #f3e3c6; --ink: #1d2a3a; --mute: #55606f; --line: #b7a383;
+  --accent: #c43d2e; --accent-lip: #872519; --on-accent: #ffffff;
+  --ground: #1f4f7c; --on-ground: #f4f9ff; --on-ground-mute: #bcd6ea;
+  --good: #1d6b57; --bad: #b02a1c; --focus: #1a5cab;
+}
+[data-mood="fair"] {
+  color-scheme: light;
+  --paper: #f3ecdc; --paper-2: #e4dac8; --ink: #3b2f24; --mute: #6b5a49; --line: #b9ab95;
+  --accent: #e08524; --accent-lip: #9c560f; --on-accent: #2b1f12;
+  --ground: #57483a; --on-ground: #f7f0df; --on-ground-mute: #d3c5ae;
+  --good: #55632f; --bad: #a13a1e; --focus: #3b2f24;
+}
+[data-mood="dusk"] {
+  color-scheme: dark;
+  --paper: #07302a; --paper-2: #0d4138; --ink: #e4faf3; --mute: #9cc6b6; --line: #33776b;
+  --accent: #ffd77a; --accent-lip: #b98a35; --on-accent: #04201c;
+  --ground: #04201c; --on-ground: #e4faf3; --on-ground-mute: #93bcab;
+  --good: #8fdc9a; --bad: #ff9a7a; --focus: #fff4cf;
+}
+[data-mood="orbit"] {
+  color-scheme: dark;
+  --paper: #0a1238; --paper-2: #121e57; --ink: #f0f5ff; --mute: #a6b9ea; --line: #3550b5;
+  --accent: #ffd23f; --accent-lip: #a87a12; --on-accent: #1a1200;
+  --ground: #010208; --on-ground: #f4f9ff; --on-ground-mute: #9db2e6;
+  --good: #7be35c; --bad: #ff8a7f; --focus: #ffffff;
+}
+
+:root {
+  --h: 2px;
+  --u: 4px;
+  --gutter: 24px;
+  --text: "PX Text", ui-monospace, monospace;
+  --poster: "PX Poster", "PX Text", Impact, sans-serif;
+  --poster-outline: "PX Poster Outline", "PX Poster", Impact, sans-serif;
+  --px-edge-zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M5 0h1v6h-1zM4 1h1v5h-1zM6 1h1v5h-1zM3 2h1v4h-1zM7 2h1v4h-1zM2 3h1v3h-1zM8 3h1v3h-1zM1 4h1v2h-1zM9 4h1v2h-1zM0 5h1v1h-1z'/%3E%3C/svg%3E");
+  --px-edge-grass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 6' width='24' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M2 0h1v6h-1zM13 0h1v6h-1zM7 1h1v5h-1zM20 1h1v5h-1zM0 2h1v4h-1zM10 2h1v4h-1zM14 2h1v4h-1zM17 2h1v4h-1zM23 2h1v2h-1zM3 3h1v3h-1zM8 3h1v3h-1zM12 3h1v3h-1zM18 3h1v3h-1zM22 3h1v3h-1zM1 4h1v2h-1zM5 4h1v2h-1zM11 4h1v2h-1zM15 4h1v2h-1zM19 4h1v2h-1zM21 4h1v2h-1zM4 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM16 5h1v1h-1zM23 5h1v1h-1z'/%3E%3C/svg%3E");
+  --px-edge-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 4' width='16' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M4 0h4v4h-4zM2 1h2v3h-2zM8 1h2v3h-2zM1 2h1v2h-1zM10 2h1v2h-1zM15 2h1v2h-1zM0 3h1v1h-1zM11 3h4v1h-4z'/%3E%3C/svg%3E");
+  --px-edge-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 6' width='32' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M8 0h6v6h-6zM6 1h2v5h-2zM14 1h2v5h-2zM20 1h6v5h-6zM2 2h4v4h-4zM16 2h4v4h-4zM26 2h4v4h-4zM1 3h1v3h-1zM30 3h1v3h-1zM0 4h1v2h-1zM31 4h1v2h-1z'/%3E%3C/svg%3E");
+  --px-edge-ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 49 6' width='49' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M20 0h2v6h-2zM18 1h2v5h-2zM22 1h2v5h-2zM39 1h3v5h-3zM16 2h2v4h-2zM24 2h2v4h-2zM37 2h2v4h-2zM42 2h1v4h-1zM4 3h2v3h-2zM14 3h2v3h-2zM26 3h2v3h-2zM35 3h2v3h-2zM43 3h2v3h-2zM2 4h2v2h-2zM6 4h2v2h-2zM12 4h2v2h-2zM28 4h2v2h-2zM33 4h2v2h-2zM45 4h2v2h-2zM0 5h2v1h-2zM8 5h4v1h-4zM30 5h3v1h-3zM47 5h1v1h-1z'/%3E%3C/svg%3E");
+  --px-mark-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7' width='10' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M8 0h2v2h-2zM7 1h1v3h-1zM0 2h2v2h-2zM6 2h1v3h-1zM8 2h1v1h-1zM2 3h1v3h-1zM5 3h1v3h-1zM1 4h1v1h-1zM3 4h2v3h-2z'/%3E%3C/svg%3E");
+  --px-mark-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='currentColor' d='M0 0h2v2h-2zM8 0h2v2h-2zM2 1h1v3h-1zM7 1h1v3h-1zM1 2h1v1h-1zM3 2h1v3h-1zM6 2h1v3h-1zM8 2h1v1h-1zM4 3h2v3h-2z'/%3E%3C/svg%3E");
+}
+@supports (width: round(1rem, 1px)) {
+  :root { --h: max(1px, round(0.125rem, 1px)); --u: calc(var(--h) * 2); --gutter: round(clamp(16px, 4vw, 48px), 2px); }
+}
+
+/* ---------- base ---------- */
+
+.px, .px * { box-sizing: border-box; min-width: 0; border-radius: 0; }
+.px {
+  margin: 0;
+  background: var(--paper); color: var(--ink);
+  font: 400 calc(var(--h) * 10) / calc(var(--h) * 14) var(--text);
+  font-synthesis: none; letter-spacing: 0; text-rendering: geometricPrecision;
+}
+.px :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
+.px :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.px :where(a) { color: inherit; text-decoration-thickness: var(--h); text-underline-offset: calc(var(--h) * 2); text-decoration-skip-ink: none; }
+.px :where(a:hover) { text-decoration-thickness: calc(var(--h) * 2); }
+.px :where(img, canvas) { image-rendering: pixelated; }
+.px :focus-visible { outline: calc(var(--h) * 2) solid var(--focus); outline-offset: calc(var(--h) * 2); }
+.px ::selection { background: var(--accent); color: var(--on-accent); }
+
+/* Lettering. --c is the size of one letter cell and must be whole pixels. */
+.px-poster {
+  --c: var(--u); --lead: 12;
+  font: 400 calc(var(--c) * 10) / calc(var(--c) * var(--lead)) var(--poster);
+  text-wrap: balance;
+}
+.px-poster--outline { font-family: var(--poster-outline); }
+.px-poster--l { --c: calc(var(--h) * 3); }
+@supports (width: round(1vw, 1px)) {
+  /* Grows with the screen, one whole pixel per cell at a time. */
+  .px-poster--l { --c: clamp(4px, round(down, 0.7vw, 1px), 12px); }
+  /* The outline is drawn on half cells, so its cells are always an even number of pixels. */
+  .px-poster--l.px-poster--outline { --c: clamp(4px, round(down, 0.7vw, 2px), 12px); }
+}
+.px-poster--s { --c: calc(var(--h) * 1.5); }
+.px-title { font-weight: 700; font-size: calc(var(--h) * 20); line-height: calc(var(--h) * 24); text-wrap: balance; }
+.px-title--s { font-size: calc(var(--h) * 10); line-height: calc(var(--h) * 14); }
+.px-wide { letter-spacing: calc(var(--h) * 2); text-transform: uppercase; }
+.px-mute { color: var(--mute); }
+.px-num { font-variant-numeric: tabular-nums; }
+/* Long reading: a plain face at a comfortable size. See references/type.md. */
+.px-prose { font: 400 1.0625rem / 1.6 ui-sans-serif, system-ui, sans-serif; max-width: 66ch; }
+@supports (line-height: round(1.7rem, 1px)) { .px-prose { line-height: round(1.7rem, 1px); } }
+
+/* ---------- picture and terrain ---------- */
+
+.px-scene { position: relative; overflow: hidden; isolation: isolate; }
+.px-scene > canvas, .px-scene > img { position: absolute; inset: 0 auto auto 0; z-index: -1; display: block; }
+
+.px-ground { position: relative; background: var(--ground); color: var(--on-ground); --mute: var(--on-ground-mute); --focus: var(--on-ground); }
+
+/* A strip of terrain. Put it first in a section; it rises over the section above. */
+:where(:has(> .px-edge)) { position: relative; }
+.px-edge {
+  --rows: 6; --cols: 10;
+  position: absolute; inset: auto 0 100%; height: calc(var(--rows) * var(--u));
+  background: var(--fill, var(--ground)); pointer-events: none;
+  -webkit-mask: var(--shape, var(--px-edge-zigzag)) 0 0 / calc(var(--cols) * var(--u)) 100% repeat-x;
+  mask: var(--shape, var(--px-edge-zigzag)) 0 0 / calc(var(--cols) * var(--u)) 100% repeat-x;
+}
+.px-edge--grass { --shape: var(--px-edge-grass); --cols: 24; }
+.px-edge--wave { --shape: var(--px-edge-wave); --cols: 16; --rows: 4; }
+.px-edge--cloud { --shape: var(--px-edge-cloud); --cols: 32; }
+.px-edge--ridge { --shape: var(--px-edge-ridge); --cols: 48; }
+
+/* ---------- components ---------- */
+
+/* Clipped corners come from four hard shadows, so focus outlines are never cut off. */
+.px-panel, .px-field, .px-dialog, .px-toast {
+  --edge: var(--line);
+  background: var(--paper); border: 0; margin: var(--h);
+  box-shadow: 0 calc(var(--h) * -1) var(--edge), 0 var(--h) var(--edge), calc(var(--h) * -1) 0 var(--edge), var(--h) 0 var(--edge);
+}
+.px-panel { padding: calc(var(--h) * 10); }
+.px-panel--tint { background: var(--paper-2); }
+
+/* A painted board with a darker front edge. Pressing it pushes the edge in. */
+.px-btn {
+  --face: var(--accent); --lip: var(--accent-lip); --label: var(--on-accent); --drop: calc(var(--h) * 2);
+  display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--h) * 4);
+  min-height: calc(var(--h) * 22); padding: calc(var(--h) * 4) calc(var(--h) * 10);
+  margin: var(--h) var(--h) calc(var(--h) * 2);
+  border: 0; background: var(--face); color: var(--label);
+  font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; user-select: none;
+  box-shadow: 0 calc(var(--h) * -1) var(--face), calc(var(--h) * -1) 0 var(--face), var(--h) 0 var(--face), 0 var(--drop) var(--lip);
+}
+.px-btn:hover { --face: color-mix(in oklab, var(--accent), white 16%); }
+.px-btn:active { --drop: 0px; transform: translateY(calc(var(--h) * 2)); }
+.px-btn--quiet { --face: var(--paper-2); --lip: var(--line); --label: var(--ink); }
+.px-btn--quiet:hover { --face: color-mix(in oklab, var(--paper-2), var(--ink) 10%); }
+.px-btn--icon { padding-inline: calc(var(--h) * 5); }
+.px-btn:disabled, .px-btn[aria-disabled="true"] { --face: var(--paper-2); --lip: var(--paper-2); --label: var(--mute); cursor: not-allowed; transform: none; }
+
+.px-icon { width: calc(var(--h) * 12); height: calc(var(--h) * 12); flex: none; fill: currentColor; shape-rendering: crispEdges; }
+
+.px-label { display: block; font-weight: 700; margin-bottom: calc(var(--h) * 3); }
+.px-hint { color: var(--mute); margin-top: calc(var(--h) * 3); }
+.px-field { --edge: var(--mute); display: block; width: calc(100% - var(--h) * 2); min-height: calc(var(--h) * 22); padding: calc(var(--h) * 4) calc(var(--h) * 6); }
+.px-field::placeholder { color: var(--mute); opacity: 1; }
+.px-field[aria-invalid="true"] { --edge: var(--bad); }
+select.px-field {
+  appearance: none; padding-right: calc(var(--h) * 22);
+}
+.px-select { position: relative; display: block; }
+.px-select::after {
+  content: ""; position: absolute; right: calc(var(--h) * 8); top: calc(50% - var(--h) * 3); width: calc(var(--h) * 10); height: calc(var(--h) * 6);
+  background: currentColor; pointer-events: none; -webkit-mask: var(--px-mark-down) 0 0 / 100% 100%; mask: var(--px-mark-down) 0 0 / 100% 100%;
+}
+
+.px-check, .px-switch { display: inline-flex; align-items: center; gap: calc(var(--h) * 5); min-height: calc(var(--h) * 22); cursor: pointer; }
+.px-check input, .px-switch input { appearance: none; margin: var(--h); flex: none; cursor: inherit; background: var(--paper); box-shadow: 0 calc(var(--h) * -1) var(--mute), 0 var(--h) var(--mute), calc(var(--h) * -1) 0 var(--mute), var(--h) 0 var(--mute); }
+.px-check input { width: calc(var(--h) * 12); height: calc(var(--h) * 12); display: grid; place-items: center; }
+.px-check input::before { content: ""; width: calc(var(--h) * 10); height: calc(var(--h) * 7); background: var(--on-accent); -webkit-mask: var(--px-mark-check) 0 0 / 100% 100%; mask: var(--px-mark-check) 0 0 / 100% 100%; opacity: 0; }
+.px-check input:checked, .px-switch input:checked { background: var(--accent); }
+.px-check input:checked::before { opacity: 1; }
+.px-check input[type="radio"]::before { width: calc(var(--h) * 6); height: calc(var(--h) * 6); -webkit-mask: none; mask: none; }
+.px-switch input { width: calc(var(--h) * 22); height: calc(var(--h) * 12); }
+.px-switch input::before { content: ""; display: block; width: calc(var(--h) * 8); height: calc(var(--h) * 8); margin: calc(var(--h) * 2); background: var(--mute); transition: translate 0.15s steps(3, end); }
+.px-switch input:checked::before { translate: calc(var(--h) * 10) 0; background: var(--on-accent); }
+
+.px-tag { display: inline-flex; align-items: center; gap: calc(var(--h) * 3); padding: var(--h) calc(var(--h) * 5); background: var(--paper-2); color: var(--ink); }
+.px-tag--good { background: var(--good); color: var(--paper); }
+.px-tag--bad { background: var(--bad); color: var(--paper); }
+
+.px-tabs { display: flex; gap: calc(var(--h) * 2); overflow-x: auto; }
+.px-tabs > * { min-height: calc(var(--h) * 22); padding: calc(var(--h) * 4) calc(var(--h) * 8); border: 0; background: none; color: var(--mute); cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: calc(var(--h) * 4); }
+.px-tabs > :hover { color: var(--ink); }
+.px-tabs > :focus-visible { outline-offset: calc(var(--h) * -2); }
+.px-tabs > [aria-selected="true"], .px-tabs > [aria-current="page"] { color: var(--ink); font-weight: 700; background: var(--paper-2); box-shadow: inset 0 calc(var(--h) * -2) var(--accent); }
+
+/* Fills in whole blocks: set --value from 0 to 100 and mirror it in aria-valuenow. */
+.px-meter { --edge: var(--mute); height: calc(var(--h) * 8); margin: var(--h); background: var(--paper); box-shadow: 0 calc(var(--h) * -1) var(--edge), 0 var(--h) var(--edge), calc(var(--h) * -1) 0 var(--edge), var(--h) 0 var(--edge); padding: var(--h); }
+.px-meter::before { content: ""; display: block; height: 100%; width: calc(var(--value, 0) * 1%); background: repeating-linear-gradient(90deg, var(--meter, var(--accent)) 0 calc(var(--h) * 4), transparent 0 calc(var(--h) * 5)); }
+@supports (width: round(down, 50%, 10px)) { .px-meter::before { width: round(down, calc(var(--value, 0) * 1%), calc(var(--h) * 5)); } }
+
+.px-rule { border: 0; height: var(--h); margin: 0; background: repeating-linear-gradient(90deg, var(--line) 0 var(--h), transparent 0 calc(var(--h) * 2)); }
+
+.px-table { width: 100%; border-collapse: collapse; text-align: start; }
+.px-table th { text-align: start; color: var(--mute); font-weight: 400; }
+.px-table :is(td, th) { padding: calc(var(--h) * 5) calc(var(--h) * 8) calc(var(--h) * 5) 0; vertical-align: top; background: repeating-linear-gradient(90deg, var(--line) 0 var(--h), transparent 0 calc(var(--h) * 2)) 0 100% / 100% var(--h) no-repeat; }
+
+.px-dialog { --edge: var(--ink); color: var(--ink); padding: calc(var(--h) * 12); width: min(calc(100% - 32px), calc(var(--h) * 240)); margin: auto; }
+/* A checkerboard scrim: half the pixels, no translucency. */
+.px-dialog::backdrop { background: repeating-conic-gradient(var(--ground, #000) 0 25%, transparent 0 50%) 0 0 / 8px 8px; }
+.px-toast { --edge: var(--ink); display: flex; gap: calc(var(--h) * 6); align-items: center; padding: calc(var(--h) * 6) calc(var(--h) * 8); }
+
+.px-skip { position: absolute; left: 16px; top: -100px; z-index: 9; background: var(--ink); color: var(--paper); padding: 12px 16px; }
+.px-skip:focus { top: 16px; }
+.px-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- motion ---------- */
+
+/* Entrances move on the grid in a few frames. */
+@keyframes px-rise { from { translate: 0 calc(var(--u) * 6); } }
+.px-rise { animation: px-rise 0.4s steps(6, end) backwards; }
+@keyframes px-blink { 50% { visibility: hidden; } }
+.px-blink { animation: px-blink 1.2s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .px *, .px *::before, .px *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .px-btn, .px-panel, .px-field, .px-dialog, .px-toast, .px-check input, .px-switch input, .px-meter { border: var(--h) solid; }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-mood="fair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acorn Fair</title>
+<meta name="description" content="A one-day makers' fair. Example page for the pixel-design skill.">
+<link rel="stylesheet" href="../../skills/pixel-design/assets/pixel.css">
+<style>
+  .hero { height: round(min(100svh, 860px), 4px); min-height: 620px; background: #e4dac8; text-align: center; color: #46392d; }
+  .hero .in { padding-top: round(clamp(56px, 11svh, 104px), 4px); }
+  .hero h1 { margin: 12px 0 20px; }
+  .date { display: inline-block; padding-bottom: 8px; border-bottom: var(--h) solid; }
+  .soil .in { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; display: grid; gap: 40px 64px; grid-template-columns: auto minmax(0, 1fr); }
+  .names { list-style: none; columns: 3 200px; column-gap: 32px; border-left: var(--h) dotted var(--on-ground-mute); padding-left: 32px !important; }
+  .names li { padding: 4px 0; break-inside: avoid; }
+  .plan { max-width: 1120px; margin: 0 auto; padding: 64px var(--gutter) 104px; display: grid; gap: 48px 64px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .plan h2 { margin-bottom: 24px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 16px 24px; }
+  dt { font-weight: 700; }
+  @media (max-width: 720px) { .soil .in { grid-template-columns: minmax(0, 1fr); } .names { border: 0; padding: 0 !important; } }
+</style>
+</head>
+<body class="px">
+<header class="hero px-scene">
+  <canvas aria-hidden="true"></canvas>
+  <div class="in">
+    <p class="date px-wide">Sat 17 October</p>
+    <h1 class="px-poster px-poster--l">Acorn<br>Fair</h1>
+    <a class="px-btn" href="#plan">Plan your day</a>
+  </div>
+</header>
+
+<main>
+  <section class="px-ground soil" aria-labelledby="m">
+    <div class="in">
+      <h2 class="px-poster" id="m">Makers</h2>
+      <ul class="names">
+        <li>Hollis Birch, spoons</li><li>Two Kettles, tea</li><li>Ade &amp; Wren, prints</li>
+        <li>Moss Press, books</li><li>Odd Socks Co-op</li><li>Clay by Tamsin</li>
+        <li>The Honey Row</li><li>Ferro, knives</li><li>Little Loom</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="plan" id="plan">
+    <section aria-labelledby="w">
+      <h2 class="px-title" id="w">What happens when</h2>
+      <dl>
+        <dt>10:00</dt><dd>Gates open. First fifty people get an acorn to plant.</dd>
+        <dt>11:30</dt><dd>Spoon carving with Hollis, on the grass. Bring gloves.</dd>
+        <dt>13:00</dt><dd>Lunch from Two Kettles and the pie van.</dd>
+        <dt>15:00</dt><dd>Lantern making, for the walk home.</dd>
+        <dt>17:30</dt><dd>Lanterns lit. Band plays until seven.</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="g">
+      <h2 class="px-title" id="g">Getting in</h2>
+      <p class="px-prose">Entry is £4 at the gate and free for under-twelves. The field is flat grass with a firm path to every stall, and there is parking for blue badge holders beside the mill.</p>
+      <p style="margin-top:24px"><button class="px-btn px-btn--quiet" type="button"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#calendar"/></svg>Add to calendar</button></p>
+    </section>
+  </div>
+</main>
+<footer class="px-ground"><i class="px-edge px-edge--grass"></i><p style="padding:32px 16px 40px;text-align:center">Mill Field <span class="px-mute">· A made-up fair for a demo</span></p></footer>
+
+<script type="module">
+  import { mount, snap } from '../../skills/pixel-design/assets/pixel.js';
+  import scene from '../../skills/pixel-design/assets/scenes/fair.js';
+  mount(document.querySelector('canvas'), scene, { unit: 4, seed: 3 });
+  snap();
+</script>
+</body>
+</html>

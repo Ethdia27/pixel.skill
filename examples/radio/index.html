@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-mood="orbit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Orbit Radio</title>
+<meta name="description" content="A night radio player. Example page for the pixel-design skill.">
+<link rel="stylesheet" href="../../skills/pixel-design/assets/pixel.css">
+<style>
+  .hero { height: round(min(78svh, 700px), 4px); min-height: 460px; background: #02040f; }
+  body.px { background: var(--ground); }
+  main { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter) 72px; }
+  .on { margin-top: -96px; position: relative; display: grid; gap: 24px 48px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .on h1 { color: var(--accent); }
+  .now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+  .now .px-meter { flex: 1 1 200px; }
+  .later { margin-top: 56px; }
+  .later h2 { margin-bottom: 16px; }
+  .px-table td:first-child { width: 96px; font-weight: 700; }
+  @media (max-width: 760px) { .on { grid-template-columns: minmax(0, 1fr); margin-top: -56px; } }
+</style>
+</head>
+<body class="px">
+<div class="hero px-scene"><canvas aria-hidden="true"></canvas></div>
+<main>
+  <section class="on" aria-label="Now playing">
+    <h1 class="px-poster px-poster--l px-poster--outline">Low Orbit<br>Radio</h1>
+    <p><b>Songs for the Night Shift</b><br><span class="px-mute">with Ines, until 02:00</span></p>
+    <div class="now">
+      <button class="px-btn" type="button" id="play" aria-pressed="false"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#play"/></svg><span>Listen</span></button>
+      <span id="el">00:42</span>
+      <div class="px-meter" role="progressbar" aria-label="Show progress" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" style="--value:35"></div>
+      <span class="px-mute">02:00</span>
+    </div>
+  </section>
+  <section class="later" aria-labelledby="l">
+    <h2 class="px-title" id="l">Later tonight</h2>
+    <table class="px-table">
+      <tr><td>02:00</td><td>Static and Strings<br><span class="px-mute">Cello, tape hiss, no talking</span></td></tr>
+      <tr><td>04:00</td><td>The Long Way Down<br><span class="px-mute">Slow records from the archive</span></td></tr>
+      <tr><td>06:00</td><td>First Light<br><span class="px-mute">Weather for places you do not live</span></td></tr>
+    </table>
+    <p class="px-mute" style="margin-top:40px">A made-up station for a demo. Nothing plays.</p>
+  </section>
+</main>
+<script type="module">
+  import { mount, snap } from '../../skills/pixel-design/assets/pixel.js';
+  import scene from '../../skills/pixel-design/assets/scenes/orbit.js';
+  mount(document.querySelector('canvas'), scene, { unit: 4, seed: 5 });
+  snap();
+  const b = document.querySelector('#play');
+  b.onclick = () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('use').setAttribute('href', `../../skills/pixel-design/assets/icons.svg#${on ? 'pause' : 'play'}`);
+    b.querySelector('span').textContent = on ? 'Pause' : 'Listen';
+  };
+</script>
+</body>
+</html>

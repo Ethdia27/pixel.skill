@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-mood="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five O'Clock Bread</title>
+<meta name="description" content="A small bakery. Example of a new scene and mood built with the pixel-design skill.">
+<link rel="stylesheet" href="../../skills/pixel-design/assets/pixel.css">
+<style>
+  /* A fifth mood, taken from the scene's own colours. */
+  [data-mood="dawn"] {
+    color-scheme: dark;
+    --paper: #1f1733; --paper-2: #33264a; --ink: #fff1c9; --mute: #d3b3ba; --line: #6d3a62;
+    --accent: #f3a872; --accent-lip: #a8573f; --on-accent: #1f1024;
+    --ground: #140f26; --on-ground: #fff1c9; --on-ground-mute: #d3b3ba;
+    --good: #a9d68c; --bad: #ff9c93; --focus: #ffffff;
+  }
+  body.px { background: var(--ground); }
+  .hero { height: round(min(92svh, 780px), 4px); min-height: 600px; background: #4a2b5e; color: #fff1c9; }
+  .in { max-width: 1184px; margin: 0 auto; padding: round(clamp(32px, 8svh, 72px), 4px) var(--gutter); }
+  .in p { margin: 16px 0 20px; }
+  main { max-width: 1184px; margin: 0 auto; padding: 24px var(--gutter) 72px; display: grid; gap: 48px 64px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+  @media (max-width: 600px) { .hero { min-height: 840px; } }
+  h2 { margin-bottom: 16px !important; }
+  .px-table td:last-child { text-align: end; padding-right: 0; }
+</style>
+</head>
+<body class="px">
+<header class="hero px-scene">
+  <canvas aria-hidden="true"></canvas>
+  <div class="in">
+    <h1 class="px-poster px-poster--l">Five O'Clock<br>Bread</h1>
+    <p>Baked while you sleep.<br>Open at six, shut when it is gone.</p>
+    <a class="px-btn" href="#today">See today's bread</a>
+  </div>
+</header>
+<main id="today">
+  <section aria-labelledby="b">
+    <h2 class="px-title" id="b">On the shelf</h2>
+    <table class="px-table">
+      <tr><td><b>Country loaf</b><br><span class="px-mute">Wheat and rye, two-day dough</span></td><td>£4.80</td></tr>
+      <tr><td><b>Seeded tin</b><br><span class="px-mute">Sunflower, flax, a little honey</span></td><td>£4.20</td></tr>
+      <tr><td><b>Morning buns</b><br><span class="px-mute">Cardamom. Gone by eight, usually</span></td><td>£2.60</td></tr>
+    </table>
+  </section>
+  <section aria-labelledby="k">
+    <h2 class="px-title" id="k">Keep one for me</h2>
+    <p class="px-prose">Order before nine in the evening and we will put your loaf aside until noon. Pay when you collect it. If you cannot make it, tell us and it goes to the shelter on Pike Street.</p>
+    <p style="margin-top:24px"><button class="px-btn px-btn--quiet" type="button"><svg class="px-icon" aria-hidden="true"><use href="../../skills/pixel-design/assets/icons.svg#clock"/></svg>Reserve a loaf</button></p>
+    <p class="px-mute" style="margin-top:32px">A made-up bakery for a demo.</p>
+  </section>
+</main>
+<script type="module">
+  import { mount, snap } from '../../skills/pixel-design/assets/pixel.js';
+  import scene from './scene.js';
+  mount(document.querySelector('canvas'), scene, { unit: 4, seed: 12 });
+  snap();
+</script>
+</body>
+</html>

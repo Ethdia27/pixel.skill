@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-mood="coast"><!-- coast | fair | dusk | orbit, or your own: see references/moods.md -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name</title>
+<link rel="stylesheet" href="pixel/pixel.css">
+<style>
+  .hero { height: round(min(100svh, 860px), 4px); min-height: 600px; background: #2f70b6; color: #fff; }
+  .hero .in, main { max-width: 1184px; margin: 0 auto; padding-inline: var(--gutter); }
+  .hero .in { padding-top: round(clamp(40px, 10svh, 96px), 4px); }
+  .hero p { margin: 16px 0 24px; }
+  main { padding-block: 56px 96px; }
+  footer { padding: 32px var(--gutter) 48px; }
+</style>
+</head>
+<body class="px">
+<header class="hero px-scene">
+  <!-- Until scripts run, the hero shows its background colour. For a static picture,
+       render the scene with scripts/render.mjs and use <img> here instead. -->
+  <canvas aria-hidden="true"></canvas>
+  <div class="in">
+    <h1 class="px-poster px-poster--l">Name</h1>
+    <p>One plain sentence about it.</p>
+    <a class="px-btn" href="#start">Do the thing</a>
+  </div>
+</header>
+<main id="start">
+  <h2 class="px-title">First section</h2>
+</main>
+<footer class="px-ground"><i class="px-edge px-edge--wave"></i><p>Footer</p></footer>
+<script type="module">
+  import { mount, snap } from './pixel/pixel.js';
+  import scene from './scene.js';
+  mount(document.querySelector('.hero canvas'), scene, { unit: 4, seed: 1 });
+  snap();
+</script>
+</body>
+</html>
