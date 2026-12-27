@@ -1,0 +1,10 @@
+{
+  "name": "pixel-design",
+  "version": "1.0.0",
+  "description": "Design and build websites and app screens as illustrated pixel art: scenes, bitmap fonts, icons, components and a grid checker.",
+  "author": { "name": "ethdia27", "url": "https://github.com/ethdia27" },
+  "homepage": "https://github.com/ethdia27/pixel.skill",
+  "repository": "https://github.com/ethdia27/pixel.skill",
+  "license": "MIT",
+  "keywords": ["pixel-art", "design", "css", "frontend", "retro", "fonts", "icons"]
+}

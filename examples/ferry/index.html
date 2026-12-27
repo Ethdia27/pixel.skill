@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-mood="coast">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Ferry</title>
+<meta name="description" content="Timetable and tickets for a small island ferry. Example page for the pixel-design skill.">
+<link rel="stylesheet" href="../../skills/pixel-design/assets/pixel.css">
+<style>
+  .hero { height: round(min(100svh, 860px), 4px); min-height: 600px; color: #fff; text-align: center; background: #2f70b6; --focus: #fff; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--gutter); }
+  .bar nav { display: flex; gap: 24px; }
+  .bar a { min-height: 44px; display: inline-flex; align-items: center; }
+  .name { margin-top: round(clamp(24px, 6svh, 64px), 4px); }
+  .name p { margin-top: 16px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px var(--gutter) 88px; display: grid; gap: 56px 64px; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .wrap h2 { margin-bottom: 24px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form > * + * { margin-top: 20px; }
+  form .px-btn { width: calc(100% - 4px); margin-top: 24px; }
+  footer .in { max-width: 1120px; margin: 0 auto; padding: 32px var(--gutter) 48px; display: flex; flex-wrap: wrap; gap: 24px 64px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="px">
+<a class="px-skip" href="#times">Skip to timetable</a>
+<header class="hero px-scene">
+  <canvas aria-hidden="true"></canvas>
+  <div class="bar">
+    <a href="#" aria-current="page"><b>Slow Ferry</b></a>
+    <nav aria-label="Main"><a href="#times">Times</a><a href="#book">Tickets</a></nav>
+  </div>
+  <div class="name">
+    <h1 class="px-poster px-poster--l">Slow Ferry</h1>
+    <p class="px-wide">Harbour to Little Island</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="times" aria-labelledby="t">
+    <h2 class="px-title" id="t">Today from the harbour</h2>
+    <table class="px-table">
+      <thead><tr><th>Leaves</th><th>Arrives</th><th>Deck</th></tr></thead>
+      <tbody>
+        <tr><td><s>07:10</s></td><td><s>08:35</s></td><td class="px-mute">Sailed</td></tr>
+        <tr><td><b>10:40</b></td><td>12:05</td><td><span class="px-tag px-tag--good">Boarding</span></td></tr>
+        <tr><td><b>14:15</b></td><td>15:40</td><td>32 seats</td></tr>
+        <tr><td><b>18:30</b></td><td>19:55</td><td>6 seats</td></tr>
+        <tr><td><b>21:50</b></td><td>23:15</td><td><span class="px-tag px-tag--bad">Full</span></td></tr>
+      </tbody>
+    </table>
+    <p class="px-prose" style="margin-top:32px">The crossing takes 85 minutes. Bikes and dogs travel free on the lower deck. If the wind is above force 7 the boat stays in, and we text everyone with a ticket by 06:00.</p>
+  </section>
+
+  <section id="book" aria-labelledby="b">
+    <form class="px-panel" onsubmit="event.preventDefault(); document.querySelector('#ok').showModal()">
+      <h2 class="px-title" id="b">Buy tickets</h2>
+      <div>
+        <label class="px-label" for="sail">Sailing</label>
+        <span class="px-select"><select class="px-field" id="sail"><option>Today, 14:15</option><option>Today, 18:30</option><option>Tomorrow, 07:10</option></select></span>
+      </div>
+      <div class="row">
+        <div><label class="px-label" for="ad">Adults</label><input class="px-field" id="ad" type="number" min="1" max="9" value="2"></div>
+        <div><label class="px-label" for="ch">Children</label><input class="px-field" id="ch" type="number" min="0" max="9" value="0"></div>
+      </div>
+      <label class="px-check"><input type="checkbox" checked> Come back the same day</label>
+      <button class="px-btn">Pay £37.00</button>
+    </form>
+  </section>
+</main>
+
+<footer class="px-ground">
+  <i class="px-edge px-edge--wave"></i>
+  <div class="in"><p>Ticket hut, North Quay<br><span class="px-mute">Open from 06:00</span></p><p>555 0142<br><span class="px-mute">A made-up ferry for a demo</span></p></div>
+</footer>
+
+<dialog class="px-dialog" id="ok" aria-labelledby="okt">
+  <h2 class="px-title" id="okt">See you on the quay</h2>
+  <p style="margin:16px 0 24px">Two adults, today at 14:15. This is a demo, so nothing was charged.</p>
+  <form method="dialog"><button class="px-btn">Close</button></form>
+</dialog>
+
+<script type="module">
+  import { mount, snap } from '../../skills/pixel-design/assets/pixel.js';
+  import scene from '../../skills/pixel-design/assets/scenes/coast.js';
+  mount(document.querySelector('canvas'), scene, { unit: 4, seed: 7 });
+  snap();
+</script>
+</body>
+</html>

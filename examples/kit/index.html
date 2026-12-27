@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-mood="coast">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel kit</title>
+<meta name="description" content="Every component of the pixel-design skill in its four moods.">
+<link rel="stylesheet" href="../../skills/pixel-design/assets/pixel.css">
+<style>
+  .mood { background: var(--paper); color: var(--ink); padding: 48px var(--gutter) 88px; }
+  .in { max-width: 1120px; margin: 0 auto; display: grid; gap: 32px; }
+  .cols { display: grid; gap: 32px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+  .stack { display: grid; gap: 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; }
+</style>
+</head>
+<body class="px">
+<main id="out"></main>
+<svg width="0" height="0" class="px-hide" aria-hidden="true" id="sheet"></svg>
+<template id="t">
+  <div class="in">
+    <h2 class="px-poster"></h2>
+    <div class="cols">
+      <div class="stack">
+        <div class="row"><button class="px-btn">Save trip</button><button class="px-btn px-btn--quiet">Not now</button><button class="px-btn" disabled>Sold out</button></div>
+        <div class="row"><span class="px-tag">Draft</span><span class="px-tag px-tag--good">Open</span><span class="px-tag px-tag--bad">Closed</span></div>
+        <div class="px-tabs" role="tablist"><button role="tab" aria-selected="true">Week</button><button role="tab" aria-selected="false">Month</button><button role="tab" aria-selected="false">Year</button></div>
+        <div class="px-meter" role="progressbar" aria-label="Upload" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" style="--value:65"></div>
+        <div class="row icons"></div>
+      </div>
+      <div class="px-panel stack">
+        <div><label class="px-label">Name<input class="px-field" style="font-weight:400;margin-top:8px" placeholder="Sam Okafor"></label></div>
+        <div><label class="px-label">Email<input class="px-field" style="font-weight:400;margin-top:8px" value="sam@" aria-invalid="true"></label><p class="px-hint">Add the part after the @.</p></div>
+        <div class="row"><label class="px-check"><input type="checkbox" checked> Weekly note</label><label class="px-switch"><input type="checkbox" role="switch" checked> Alerts</label></div>
+      </div>
+      <div class="stack">
+        <h3 class="px-title">Bold title</h3>
+        <p>PX Text carries labels, numbers and short copy. ÀÉÎÕÜ ñ ç ß £48.20 → ✓</p>
+        <hr class="px-rule" style="width:100%">
+        <p class="px-mute">Muted text still clears 4.5:1.</p>
+        <p class="px-prose">Long reading switches to a plain face, so nobody has to work for it.</p>
+        <div class="row"><button class="px-btn px-btn--quiet open">Open dialog</button></div>
+      </div>
+    </div>
+  </div>
+</template>
+<dialog class="px-dialog" aria-labelledby="dt"><h2 class="px-title" id="dt">Leave without saving?</h2><p style="margin:16px 0 24px">Your changes to this trip will be lost.</p><form method="dialog" class="row"><button class="px-btn">Leave</button><button class="px-btn px-btn--quiet">Keep editing</button></form></dialog>
+<script type="module">
+  import { snap } from '../../skills/pixel-design/assets/pixel.js';
+  const icons = await (await fetch('../../skills/pixel-design/assets/icons.svg')).text();
+  document.querySelector('#sheet').innerHTML = icons.replace(/<\/?svg[^>]*>/g, '');
+  const names = [...icons.matchAll(/id="([\w-]+)"/g)].map((m) => m[1]);
+  const dialog = document.querySelector('dialog');
+  const edges = { coast: 'wave', fair: 'grass', dusk: 'ridge', orbit: 'zigzag' };
+  for (const mood of Object.keys(edges)) {
+    const s = document.createElement('section');
+    s.className = 'mood'; s.dataset.mood = mood;
+    if (mood !== 'coast') s.innerHTML = `<i class="px-edge px-edge--${edges[mood]}" style="--fill:var(--paper)"></i>`;
+    s.append(document.querySelector('#t').content.cloneNode(true));
+    s.querySelector('h2').textContent = mood;
+    s.querySelector('.icons').innerHTML = names.map((n) => `<svg class="px-icon" role="img" aria-label="${n}"><use href="#${n}"/></svg>`).join('');
+    s.querySelector('.open').onclick = () => { dialog.dataset.mood = mood; dialog.showModal(); };
+    document.querySelector('#out').append(s);
+  }
+  snap();
+</script>
+</body>
+</html>

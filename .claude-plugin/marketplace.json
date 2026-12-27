@@ -1,0 +1,13 @@
+{
+  "name": "pixel-skill",
+  "description": "Pixel-art design for websites and apps.",
+  "owner": { "name": "ethdia27", "url": "https://github.com/ethdia27" },
+  "plugins": [
+    {
+      "name": "pixel-design",
+      "source": "./",
+      "description": "Design and build websites and app screens as illustrated pixel art.",
+      "category": "design"
+    }
+  ]
+}
